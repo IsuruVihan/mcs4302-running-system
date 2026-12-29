@@ -1,0 +1,7 @@
+qos,generated,received_unique,lost,duplicates,p50_ms,p95_ms,max_ms,packets_per_reading,edge_alerts,uplink_requests,publish_resent,broker_max_inflight
+0,300,249,51,0,3,4,6,0.83,1,13,0,0 (no limit)
+1,300,300,0,0,1,7071,10070,2.00,1,13,0,0 (no limit)
+2,300,300,0,0,4,7171,10169,4.00,1,13,0,0 (no limit)
+0,300,249,51,0,2,3,9,0.83,1,13,0,20 (default)
+1,300,300,0,0,2,7082,10074,2.00,1,13,0,20 (default)
+2,300,269,31,0,3,7539,10137,4.00,1,13,0,20 (default)

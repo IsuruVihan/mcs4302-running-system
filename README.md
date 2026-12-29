@@ -1,7 +1,7 @@
 # MCS4302 Mobile Computing - running system (index 24440329)
 
 Flutter client (`mobile_client/`) for a FastAPI backend (`backend/`), started in
-the Week 4 lab and kept for Weeks 5, 6, 7, 9 and 10.
+the Week 4 lab and kept for Weeks 5, 6, 7, 9, 10 and 11.
 
 ## Backend (host)
 
@@ -82,3 +82,20 @@ come from `backend/week8.py`. The location permissions are foreground only
   runs are in `measurements/week8_geofence_runs.csv`: 1 s gave 152 fixes and
   ~1 s detection delays; 30 s gave 7 fixes and a 23.9 s exit delay. Event
   traffic was 251 B in 2 calls in every run.
+
+## Week 11 results
+
+Entry point: `flutter run -t lib/main_week11.dart`. The backend's `/w11`
+endpoints come from `backend/week11.py`; the wristband is
+`python sim/wearable_sim.py --qos <0|1|2>` (needs `paho-mqtt` 2.x) and the
+broker is `mosquitto -c sim/mosquitto_w11.conf -v`.
+
+- TODOs 1-3 are in `lib/week11/mqtt_service.dart`, `run_stats.dart` and
+  `edge_rule.dart`; `test/week11_test.dart` covers the last two.
+- The QoS 0/1/2 runs are in `measurements/week11_qos_runs.csv`.
+- With Mosquitto 2.1.4's default `max_inflight_messages 20`, QoS 2 lost 31 of
+  300 readings: the broker logged "exceeded its receive-maximum quota" when the
+  simulator flushed its offline queue and never forwarded them.
+  `sim/mosquitto_w11.conf` removes the limit (it still logs that warning, but
+  forwards every message).
+
