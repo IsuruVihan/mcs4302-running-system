@@ -15,11 +15,16 @@ class HeartRateRule {
   /// Called for every NEW reading (duplicates are filtered out before this).
   /// Return true exactly when an alert should be raised.
   bool check(Reading r) {
-    // TODO 3:
-    //   - If r.hr > kHrLimit: add 1 to `above`. If above >= kHrCount and you have not
-    //     alerted yet in this episode, set alerted = true and return true.
-    //   - Otherwise (heart rate back to normal): set above = 0 and alerted = false.
-    //   - Return false in every other case.
+    if (r.hr > kHrLimit) {
+      above++;
+      if (above >= kHrCount && !alerted) {
+        alerted = true; // one alert per episode
+        return true;
+      }
+    } else {
+      above = 0;
+      alerted = false;
+    }
     return false;
   }
 }

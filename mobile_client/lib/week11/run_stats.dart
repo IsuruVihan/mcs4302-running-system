@@ -18,11 +18,12 @@ class RunStats {
   /// corrected with the clock offset). Return false if it is a DUPLICATE
   /// (its seq was seen before), true if it is new.
   bool record(Reading r, int laptopNowMs) {
-    // TODO 2:
-    //   - If r.seq was seen before: add 1 to duplicates and return false.
-    //     (Tip: seen.add(x) returns false when x was already in the set.)
-    //   - Otherwise: add the latency (laptopNowMs - r.tMs) to latenciesMs,
-    //     update maxSeq if r.seq is larger, and return true.
+    if (!seen.add(r.seq)) {
+      duplicates++;
+      return false;
+    }
+    latenciesMs.add(laptopNowMs - r.tMs);
+    if (r.seq > maxSeq) maxSeq = r.seq;
     return true;
   }
 
