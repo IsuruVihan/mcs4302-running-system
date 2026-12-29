@@ -247,3 +247,9 @@ app.include_router(week7_router)
 from week8 import router as week8_router  # noqa: E402
 
 app.include_router(week8_router)
+
+
+# Week 11: the phone as a wearable gateway (summaries and alerts under /w11).
+from week11 import router as week11_router  # noqa: E402
+
+app.include_router(week11_router)
